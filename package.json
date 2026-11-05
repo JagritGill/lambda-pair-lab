@@ -1,0 +1,16 @@
+{
+  "name": "lambda-pair-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Lambda handlers and paired HTTP body debugging across runtimes",
+  "license": "MIT",
+  "engines": {"node": ">=24.4.0"},
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:types": "tsc --project tsconfig.json",
+    "check:release": "node scripts/check-release.mjs",
+    "demo": "node cli.mjs pair node examples/node/echo.ts examples/events/http-v2.json"
+  },
+  "devDependencies": {"typescript": "6.0.3"}
+}

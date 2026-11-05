@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /echo",
+  "rawPath": "/echo",
+  "rawQueryString": "tag=one&tag=two",
+  "cookies": ["theme=light"],
+  "headers": {"content-type": "application/json", "host": "example.invalid", "user-agent": "synthetic-client"},
+  "queryStringParameters": {"tag": "one,two"},
+  "requestContext": {
+    "accountId": "000000000000", "apiId": "local", "domainName": "example.invalid", "domainPrefix": "local",
+    "http": {"method": "POST", "path": "/echo", "protocol": "HTTP/1.1", "sourceIp": "192.0.2.1", "userAgent": "synthetic-client"},
+    "requestId": "synthetic-request", "routeKey": "POST /echo", "stage": "$default",
+    "time": "05/Nov/2026:00:00:00 +0000", "timeEpoch": 1793836800000
+  },
+  "body": "{\"message\":\"hello 🌎\"}",
+  "isBase64Encoded": false
+}

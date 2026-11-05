@@ -1,0 +1,9 @@
+{
+  "Records": [{
+    "messageId": "synthetic-1", "receiptHandle": "synthetic-handle",
+    "body": "{\"message\":\"hello queue\"}",
+    "attributes": {"ApproximateReceiveCount": "1", "SentTimestamp": "1793836800000", "SenderId": "synthetic", "ApproximateFirstReceiveTimestamp": "1793836800000"},
+    "messageAttributes": {}, "eventSource": "aws:sqs",
+    "eventSourceARN": "arn:aws:sqs:us-east-1:000000000000:synthetic", "awsRegion": "us-east-1"
+  }]
+}
