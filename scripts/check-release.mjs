@@ -11,7 +11,7 @@ export const INVENTORY = [
   "examples/python/echo.py", "examples/python/sqs.py", "lib/input.mjs", "lib/lab.mjs", "lib/process.mjs",
   "lib/runtime.mjs", "package-lock.json", "package.json", "scripts/check-release.mjs", "src/contract.ts",
   "tests/contract.test.mjs", "tests/debug-cli.test.mjs", "tests/java.test.mjs", "tests/java/JsonBridgeCheck.java",
-  "tests/release.test.mjs", "tests/runtime.test.mjs", "tsconfig.json",
+  "tests/release.test.mjs", "tests/replay.test.mjs", "tests/runtime.test.mjs", "tsconfig.json",
 ].sort();
 
 export function findings(text) {
