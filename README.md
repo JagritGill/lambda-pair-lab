@@ -5,6 +5,9 @@ catch body-decoding bugs with a **paired HTTP API v2 request**: identical bytes,
 once plain UTF-8 and once base64. Node.js, TypeScript, Python and a small Java
 Map-handler adapter share one report and exit-code contract.
 
+The [saved-state replay demo](#interview-demo-a-successful-replay-can-still-duplicate-a-write)
+shows why a successful response alone cannot prove a retry was safe.
+
 This is an independently built handler harness, not an AWS emulator. It needs
 no AWS account, Docker, paid service or runtime packages. Native Node/Python
 debuggers provide breakpoints. [Related work and distinctions](docs/related-work.md)
@@ -39,6 +42,41 @@ The Python SQS example returns `{"count":1,"messages":["hello queue"]}`.
 All events are synthetic. `run` passes through one JSON event. `pair` requires
 version `2.0`, a string `body` and boolean `isBase64Encoded`, then creates two
 fresh-process invocations without mutating the input file.
+
+## Interview demo: a successful replay can still duplicate a write
+
+From the repository root, run the synthetic integration tests from
+`npm test`. No package install, credentials, or service is needed.
+
+```sh
+node --test tests/replay.test.mjs
+```
+
+Both variants save event A, throw an error, and return the **same success**
+on manual replay of A. Fresh read-only SQLite queries tell them apart:
+
+| Handler | First CLI exit | Replay CLI exit | Saved rows for A after replay |
+| --- | ---: | ---: | ---: |
+| Guarded | 1 | 0 | 1 |
+| Intentionally broken | 1 | 0 | 2 |
+
+A fresh event B still writes one row. Both tests should pass: the negative
+control expects the saved-state assertion to catch the duplicate. To see
+that assertion fail instead of treating the duplicate as expected, run:
+
+```sh
+LAMBDA_PAIR_REPLAY_GATE=1 node --test --test-name-pattern='intentional duplicate writer' tests/replay.test.mjs
+# Expected exit 1: the handler reported success but changed the ledger.
+```
+
+The demo uses Python's standard-library `sqlite3` with SQLite 3.24+. If
+unavailable, the replay tests explicitly skip rather than verify anything;
+missing Python or other execution failures still fail.
+
+This is sequential, local manual replay. In the guarded variant, the row
+is both the synthetic effect and its ID guard. This does not emulate AWS
+retries, concurrency, power-loss durability, or atomicity with a separate
+external effect.
 
 ## Handler contracts
 
